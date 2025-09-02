@@ -24,7 +24,7 @@ export const getUserData = async (req, res) => {
 export const updateUserData = async (req, res) => {
   try {
     const { userId } = await req.auth();
-    const { username, bio, location, full_name } = req.body;
+    let { username, bio, location, full_name } = req.body;
 
     const tempUser = await User.findById(userId);
 
@@ -86,7 +86,7 @@ export const updateUserData = async (req, res) => {
       updatedData.cover_photo = url;
     }
 
-    const user = await User.findByIdAndUpdate(userId, updateUserData, {
+    const user = await User.findByIdAndUpdate(userId, updatedData, {
       new: true,
     });
 
