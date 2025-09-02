@@ -50,5 +50,16 @@ const syncUserUpdation = inngest.createFunction(
   }
 );
 
+// Inngest Function to delete user from database
+const syncUserDeletion = inngest.createFunction(
+  { id: "delete-user-with-clerk" },
+  { event: "clerk/user.deleted" },
+  async ({ event }) => {
+    const { id } = event.data;
+
+    await User.findByIdAndDelete(id);
+  }
+);
+
 // Create an empty array where we'll export future Inngest functions
-export const functions = [syncUserCreation, syncUserUpdation];
+export const functions = [syncUserCreation, syncUserUpdation, syncUserDeletion];
