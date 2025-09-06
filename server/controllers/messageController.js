@@ -1,3 +1,7 @@
+import fs from "fs";
+import imagekit from "../configs/imageKit.js";
+import Message from "../models/Message.js";
+
 // Create an empty object to store Server Side Event (SSE) connections
 const connections = {};
 
@@ -24,4 +28,56 @@ export const sseController = (req, res) => {
     delete connections[userId];
     console.log("Client disconnected");
   });
+};
+
+// Send Message
+export const sendMessage = async (req, res) => {
+  try {
+    const { userId } = req.auth();
+    const { to_userId, text } = req.body;
+    const image = req.file;
+
+    let media_url = "";
+    let message_type = image ? "image" : "text";
+
+    if (message_type === "image") {
+      const fileBuffer = fs.readFileSync(image.path);
+      const response = await imagekit.upload({
+        file: fileBuffer,
+        fileName: image.originalname,
+      });
+      media_url = imagekit.url({
+        path: response.filePath,
+        transformation: [
+          { quality: "auto" },
+          { format: "webp" },
+          { width: "1280" },
+        ],
+      });
+    }
+
+    const message = Message.create({
+      from_user_id: userId,
+      to_user_id,
+      text,
+      message_type,
+      media_url,
+    });
+
+    res.json({ success: true, message });
+
+    // Send message to to_user_id using SSE (Server Side Event)
+    const messageWithUserData = await Message.findById(message._id).populate(
+      "from_user_id"
+    );
+
+    if (connections[to_userId]) {
+      connections[to_userId].write(
+        `data: ${JSON.stringify(messageWithUserData)}\n\n`
+      );
+    }
+  } catch (error) {
+    console.log(error);
+    res.json({ success: false, message: error.message });
+  }
 };
