@@ -16,6 +16,7 @@ import { fetchUser } from "./features/user/userSlice";
 import { fetchConnections } from "./features/connections/connectionsSlice";
 import { useRef } from "react";
 import { addMessage } from "./features/messages/messagesSlice";
+import Notification from "./components/Notification";
 
 const App = () => {
   const { user } = useUser();
@@ -52,7 +53,9 @@ const App = () => {
         if (pathnameRef.current === "/messages/" + message.from_user_id._id) {
           dispatch(addMessage(message));
         } else {
-          toast;
+          toast.custom((t) => <Notification t={t} message={message} />, {
+            position: "bottom-right",
+          });
         }
       };
 
