@@ -90,7 +90,7 @@ export const getChatMessages = async (req, res) => {
 
     const messages = await Message.find({
       $or: [
-        { from_user_id: userId, to_user_id },
+        { from_user_id: userId, to_user_id: to_userId },
         { from_user_id: to_userId, to_user_id: userId },
       ],
     }).sort({ createdAt: 1 });
@@ -103,7 +103,7 @@ export const getChatMessages = async (req, res) => {
 
     res.json({ success: true, messages });
   } catch (error) {
-    connections.log(error);
+    console.log(error);
     res.json({ success: false, message: error.message });
   }
 };
