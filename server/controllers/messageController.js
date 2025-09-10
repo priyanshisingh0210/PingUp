@@ -34,7 +34,7 @@ export const sseController = (req, res) => {
 export const sendMessage = async (req, res) => {
   try {
     const { userId } = req.auth();
-    const { to_userId, text } = req.body;
+    const { to_user_id, text } = req.body;
     const image = req.file;
 
     let media_url = "";
@@ -56,7 +56,7 @@ export const sendMessage = async (req, res) => {
       });
     }
 
-    const message = Message.create({
+    const message = await Message.create({
       from_user_id: userId,
       to_user_id,
       text,
@@ -71,8 +71,8 @@ export const sendMessage = async (req, res) => {
       "from_user_id"
     );
 
-    if (connections[to_userId]) {
-      connections[to_userId].write(
+    if (connections[to_user_id]) {
+      connections[to_user_id].write(
         `data: ${JSON.stringify(messageWithUserData)}\n\n`
       );
     }
@@ -86,18 +86,18 @@ export const sendMessage = async (req, res) => {
 export const getChatMessages = async (req, res) => {
   try {
     const { userId } = req.auth();
-    const { to_userId } = req.body;
+    const { to_user_id } = req.body;
 
     const messages = await Message.find({
       $or: [
-        { from_user_id: userId, to_user_id: to_userId },
-        { from_user_id: to_userId, to_user_id: userId },
+        { from_user_id: userId, to_user_id },
+        { from_user_id: to_user_id, to_user_id: userId },
       ],
     }).sort({ createdAt: 1 });
 
     // Mark messages as seen
     await Message.updateMany(
-      { from_user_id: to_userId, to_user_id: userId },
+      { from_user_id: to_user_id, to_user_id: userId },
       { seen: true }
     );
 
