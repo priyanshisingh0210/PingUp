@@ -4,12 +4,12 @@
 
 Connect, Share, and Engage in Real-Time
 
-![Last Commit](https://img.shields.io/github/last-commit/elyse502/PingUp?style=flat-square) 
+![Last Commit](https://img.shields.io/github/last-commit/elyse502/PingUp?style=flat-square)
 ![Languages](https://img.shields.io/github/languages/top/elyse502/PingUp?style=flat-square&color=blue)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 ![MERN](https://img.shields.io/badge/Stack-MERN-61DAFB?style=flat-square&logo=react&logoColor=black)
 
-*Powered by cutting-edge technologies:*
+_Powered by cutting-edge technologies:_
 
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
@@ -20,7 +20,12 @@ Connect, Share, and Engage in Real-Time
 ![Clerk](https://img.shields.io/badge/Clerk-6C47FF?style=flat-square&logo=clerk&logoColor=white)
 
 ## LIVE - DEMO 🌐
+
 Visit the 👉 [_LINK 🔗_](https://ping-up-ashen.vercel.app/)
+
+| Profile Page                 | Home Page              |
+| ---------------------------- | ---------------------- |
+| ![Profile](profile_page.png) | ![Home](home_page.png) |
 
 </div>
 
@@ -64,18 +69,21 @@ Built with the MERN stack and designed for modern social interactions.
 ## Key Features
 
 ### 🔐 Authentication & Security
+
 - **Clerk Integration**: Secure authentication with social login options
 - **JWT Tokens**: Stateless authentication for API requests
 - **Protected Routes**: Role-based access control
 - **Session Management**: Secure user sessions
 
 ### 💬 Real-time Communication
+
 - **Instant Messaging**: One-on-one and group chats
 - **Typing Indicators**: Real-time feedback when users are typing
 - **Message Status**: Read receipts and delivery confirmations
 - **Online Presence**: User online/offline status
 
 ### 📱 Social Features
+
 - **Post System**: Share text and image content with followers
 - **Stories**: 24-hour ephemeral content with viewer tracking
 - **Follow/Unfollow**: Build your social network
@@ -84,12 +92,14 @@ Built with the MERN stack and designed for modern social interactions.
 - **Notifications**: Real-time alerts for social interactions
 
 ### 🖼️ Media Management
+
 - **ImageKit Integration**: Optimized image storage and delivery
 - **File Uploads**: Support for multiple image formats
 - **Image Optimization**: Automatic resizing and compression
 - **CDN Delivery**: Fast global content delivery
 
 ### ⚙️ Background Processing
+
 - **Inngest Integration**: Efficient background job processing
 - **Scheduled Tasks**: Automated cleanup and maintenance
 - **Email Notifications**: Welcome emails and alerts
@@ -100,6 +110,7 @@ Built with the MERN stack and designed for modern social interactions.
 ## Tech Stack
 
 ### Frontend (Client)
+
 - **React 18+** - Modern React with hooks and context
 - **Axios** - HTTP client for API communication
 - **Redux Toolkit** - State management (store.js)
@@ -107,6 +118,7 @@ Built with the MERN stack and designed for modern social interactions.
 - **Custom Hooks** - Feature-specific logic encapsulation
 
 ### Backend (Server)
+
 - **Node.js** - JavaScript runtime environment
 - **Express.js** - Web application framework
 - **MongoDB** - NoSQL database for flexible data storage
@@ -118,6 +130,7 @@ Built with the MERN stack and designed for modern social interactions.
 - **JWT** - Authentication tokens
 
 ### DevOps & Deployment
+
 - **Vercel** - Frontend deployment platform
 - **Render/Railway** - Backend deployment
 - **MongoDB Atlas** - Cloud database service
@@ -210,17 +223,20 @@ PingUp/
 ### Installation
 
 1. Clone the repository:
+
 ```console
 git clone https://github.com/elyse502/PingUp.git
 cd PingUp
 ```
 
 2. Install client dependencies:
+
 ```console
 cd client && npm install
 ```
 
 3. Install server dependencies:
+
 ```console
 cd ../server && npm install
 ```
@@ -228,6 +244,7 @@ cd ../server && npm install
 ### Environment Variables
 
 **Client (.env)**
+
 ```env
 VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
 VITE_API_BASE_URL=http://localhost:5000
@@ -236,6 +253,7 @@ VITE_IMAGEKIT_PUBLIC_KEY=your-imagekit-public-key
 ```
 
 **Server (.env)**
+
 ```env
 MONGODB_URI=your-mongodb-connection-string
 CLERK_SECRET_KEY=sk_test_...
@@ -250,6 +268,7 @@ PORT=5000
 ```
 
 4. Start the development servers:
+
 ```console
 # Terminal 1 - Start backend
 cd server && npm run dev
@@ -263,30 +282,35 @@ cd client && npm run dev
 ## Core Functionality
 
 ### 🗂️ User Management
+
 - User registration and authentication via Clerk
 - Profile customization with avatars and bios
 - Friend request system with approval workflow
 - User search and discovery features
 
 ### 💬 Messaging System
+
 - Real-time chat with Socket.io
 - Conversation history persistence
 - Typing indicators and read receipts
 - Message notifications
 
 ### 📱 Content Sharing
+
 - Create posts with text and images
 - Like, comment, and share functionality
 - News feed algorithm based on connections
 - Hashtag and mention support
 
 ### 🎬 Stories Feature
+
 - Upload images/videos as stories
 - 24-hour expiration with auto-cleanup
 - Viewer tracking and analytics
 - Story reactions and replies
 
 ### ⚡ Background Jobs
+
 - Email notifications for new messages
 - Story expiration cleanup
 - Periodic data backups
@@ -297,63 +321,73 @@ cd client && npm run dev
 ## API Endpoints
 
 ### Authentication Routes (`/api/auth`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/verify` | Verify Clerk session |
-| GET | `/profile` | Get user profile |
-| PUT | `/profile` | Update user profile |
+
+| Method | Endpoint   | Description          |
+| ------ | ---------- | -------------------- |
+| POST   | `/verify`  | Verify Clerk session |
+| GET    | `/profile` | Get user profile     |
+| PUT    | `/profile` | Update user profile  |
 
 ### User Routes (`/api/users`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/search` | Search for users |
-| POST | `/follow` | Follow a user |
-| DELETE | `/unfollow` | Unfollow a user |
-| GET | `/connections` | Get user connections |
+
+| Method | Endpoint       | Description          |
+| ------ | -------------- | -------------------- |
+| GET    | `/search`      | Search for users     |
+| POST   | `/follow`      | Follow a user        |
+| DELETE | `/unfollow`    | Unfollow a user      |
+| GET    | `/connections` | Get user connections |
 
 ### Post Routes (`/api/posts`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/feed` | Get news feed |
-| POST | `/create` | Create a new post |
-| PUT | `/like` | Like a post |
-| POST | `/comment` | Add comment to post |
+
+| Method | Endpoint   | Description         |
+| ------ | ---------- | ------------------- |
+| GET    | `/feed`    | Get news feed       |
+| POST   | `/create`  | Create a new post   |
+| PUT    | `/like`    | Like a post         |
+| POST   | `/comment` | Add comment to post |
 
 ### Message Routes (`/api/messages`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/conversations` | Get user conversations |
-| GET | `/conversation/:id` | Get specific conversation |
-| POST | `/send` | Send a message |
+
+| Method | Endpoint            | Description               |
+| ------ | ------------------- | ------------------------- |
+| GET    | `/conversations`    | Get user conversations    |
+| GET    | `/conversation/:id` | Get specific conversation |
+| POST   | `/send`             | Send a message            |
 
 ### Story Routes (`/api/stories`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/upload` | Upload a story |
-| GET | `/user/:id` | Get user stories |
-| GET | `/feed` | Get stories from connections |
+
+| Method | Endpoint    | Description                  |
+| ------ | ----------- | ---------------------------- |
+| POST   | `/upload`   | Upload a story               |
+| GET    | `/user/:id` | Get user stories             |
+| GET    | `/feed`     | Get stories from connections |
 
 ---
 
 ## Deployment
 
 ### Frontend (Vercel)
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyourusername%2FPingUp%2Ftree%2Fmain%2Fclient)
 
 ### Backend (Render/Railway)
+
 Deploy with environment variables configured for:
+
 - MongoDB Atlas connection
 - Clerk authentication
 - ImageKit integration
 - Inngest background processing
 
 ### Database (MongoDB Atlas)
+
 ```bash
 # Recommended: MongoDB Atlas Cloud
 https://www.mongodb.com/atlas
 ```
 
 ### Real-time Services
+
 - **Socket.io** for real-time features
 - **Inngest** for background jobs
 - **ImageKit** for media optimization
@@ -362,7 +396,7 @@ https://www.mongodb.com/atlas
 
 ## Performance
 
-- ⚡ Lighthouse Score: 90+ 
+- ⚡ Lighthouse Score: 90+
 - 📦 Optimized Bundle Size with code splitting
 - 🚀 Fast image loading with ImageKit CDN
 - 📱 Mobile-first responsive design
@@ -396,7 +430,9 @@ For support, email elyseniyibizi502@gmail.com or create an issue in the GitHub r
 ---
 
 ## 📞 Contact
+
 For any questions or support, please contact:
+
 - [**NIYIBIZI Elysée**](https://linktr.ee/niyibizi_elysee)👨🏿‍💻 | [Github](https://github.com/elyse502) | [Linkedin](https://www.linkedin.com/in/niyibizi-elys%C3%A9e/) | [Twitter](https://twitter.com/Niyibizi_Elyse).
 - **Email**: <elyseniyibizi502@gmail.com>
 
@@ -408,7 +444,7 @@ For any questions or support, please contact:
 
 **PINGUP** - Where connections happen in real time! 🚀
 
-*Built with ❤️ using the MERN stack and modern web technologies.*
+_Built with ❤️ using the MERN stack and modern web technologies._
 
 **Made with ❤️ by <i>[Elysée NIYIBIZI](https://elyse502.github.io/Elysee-Portfolio/)</i>**
 
@@ -417,6 +453,3 @@ For any questions or support, please contact:
 </div>
 
 <br />
-
-
-
