@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { assets } from "../assets/assets";
-import { SignIn } from "@clerk/clerk-react";
+import { SignIn } from "@clerk/react";
 
 const Login = () => {
   return (

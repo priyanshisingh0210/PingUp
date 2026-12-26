@@ -60,6 +60,7 @@ export const getFeedPosts = async (req, res) => {
     const userIds = [userId, ...user.connections, ...user.following];
     const posts = await Post.find({ user: { $in: userIds } })
       .populate("user")
+      .populate("comments.user")
       .sort({ createdAt: -1 });
 
     res.json({ success: true, posts });
@@ -93,3 +94,78 @@ export const likePost = async (req, res) => {
     res.json({ success: false, message: error.message });
   }
 };
+
+
+// Add Comment
+export const addComment = async (req, res) => {
+  try {
+    const { userId } = req.auth();
+    const { postId, text } = req.body;
+
+    if (!text || !text.trim()) {
+      return res.json({
+        success: false,
+        message: "Comment cannot be empty",
+      });
+    }
+
+    const post = await Post.findById(postId);
+
+    if (!post) {
+      return res.json({
+        success: false,
+        message: "Post not found",
+      });
+    }
+
+    post.comments.push({
+      user: userId,
+      text: text.trim(),
+    });
+
+    await post.save();
+
+    await post.populate("comments.user");
+
+    res.json({
+      success: true,
+      message: "Comment added successfully",
+      comments: post.comments,
+    });
+  } catch (error) {
+    console.log(error);
+    res.json({ success: false, message: error.message });
+  }
+};
+
+// Share Post
+export const sharePost = async (req, res) => {
+  try {
+    const { postId } = req.body;
+
+    const post = await Post.findById(postId);
+
+    if (!post) {
+      return res.json({
+        success: false,
+        message: "Post not found",
+      });
+    }
+
+    post.shares_count += 1;
+    await post.save();
+
+    res.json({
+      success: true,
+      message: "Post shared successfully",
+      shares_count: post.shares_count,
+    });
+  } catch (error) {
+    console.log(error);
+    res.json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+

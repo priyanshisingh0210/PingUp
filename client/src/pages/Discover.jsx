@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import UserCard from "../components/UserCard";
 import Loading from "../components/Loading";
 import api from "../api/axios";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "@clerk/react";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import { fetchUser } from "../features/user/userSlice";

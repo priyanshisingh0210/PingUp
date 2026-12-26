@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "@clerk/react";
 import { fetchConnections } from "../features/connections/connectionsSlice";
 import api from "../api/axios";
 import toast from "react-hot-toast";

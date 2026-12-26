@@ -1,14 +1,19 @@
+
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { assets } from "../assets/assets";
 import Loading from "../components/Loading";
 import StoriesBar from "../components/StoriesBar";
 import PostCard from "../components/PostCard";
 import RecentMessages from "../components/RecentMessages";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth } from "@clerk/react";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 
 const Feed = () => {
+  const [searchParams] = useSearchParams();
+  const sharedPostId = searchParams.get("postId");
+
   const [feeds, setFeeds] = useState([]);
   const [loading, setLoading] = useState(true);
   const { getToken } = useAuth();
@@ -16,6 +21,7 @@ const Feed = () => {
   const fetchFeeds = async () => {
     try {
       setLoading(true);
+
       const { data } = await api.get("/api/post/feed", {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
@@ -36,14 +42,41 @@ const Feed = () => {
     fetchFeeds();
   }, []);
 
+  // Scroll to the shared post after the feed loads
+  useEffect(() => {
+    if (!sharedPostId || loading || feeds.length === 0) return;
+
+    const postElement = document.getElementById(`post-${sharedPostId}`);
+
+    if (postElement) {
+      postElement.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    } else {
+      toast.error("Shared post not found in your feed");
+    }
+  }, [sharedPostId, loading, feeds]);
+
   return !loading ? (
     <div className="h-full overflow-y-scroll no-scrollbar py-10 xl:pr-5 flex items-start justify-center xl:gap-8">
       {/* Stories and post list */}
       <div>
         <StoriesBar />
+
         <div className="p-4 space-y-6">
           {feeds.map((post) => (
-            <PostCard key={post._id} post={post} />
+            <div
+              key={post._id}
+              id={`post-${post._id}`}
+              className={
+                post._id === sharedPostId
+                  ? "rounded-xl ring-4 ring-indigo-500 ring-offset-4"
+                  : ""
+              }
+            >
+              <PostCard post={post} />
+            </div>
           ))}
         </div>
       </div>
@@ -52,17 +85,21 @@ const Feed = () => {
       <div className="max-xl:hidden sticky top-0">
         <div className="max-w-xs bg-white text-xs p-4 rounded-md inline-flex flex-col gap-2 shadow">
           <h3 className="text-slate-800 font-semibold">Sponsored</h3>
+
           <img
             src={assets.sponsored_img}
             alt="image"
             className="w-75 h-50 rounded-md"
           />
+
           <p className="text-slate-600">Email marketing</p>
+
           <p className="text-slate-400">
             Supercharge your marketing with a powerful, easy-to-use platform
             built for results.
           </p>
         </div>
+
         <RecentMessages />
       </div>
     </div>

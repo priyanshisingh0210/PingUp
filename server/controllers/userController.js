@@ -3,6 +3,7 @@ import { inngest } from "../inngest/index.js";
 import Connection from "../models/Connection.js";
 import Post from "../models/Post.js";
 import User from "../models/User.js";
+import { clerkClient } from "@clerk/express";
 import fs from "fs";
 
 // Get User Data using userId
@@ -10,11 +11,43 @@ export const getUserData = async (req, res) => {
   try {
     const { userId } = await req.auth();
 
-    const user = await User.findById(userId);
+    // Get user details from Clerk
+    const clerkUser = await clerkClient.users.getUser(userId);
 
-    if (!user) {
-      return res.json({ success: false, message: "User not found" });
+    const email =
+      clerkUser.primaryEmailAddress?.emailAddress ||
+      clerkUser.emailAddresses[0]?.emailAddress;
+
+    if (!email) {
+      return res.json({
+        success: false,
+        message: "Email not found in Clerk account",
+      });
     }
+
+    const username =
+      clerkUser.username ||
+      email.split("@")[0] + userId.slice(-5);
+
+    const user = await User.findOneAndUpdate(
+      { _id: userId },
+      {
+        $setOnInsert: {
+          email,
+          full_name:
+            [clerkUser.firstName, clerkUser.lastName]
+              .filter(Boolean)
+              .join(" ") || email.split("@")[0],
+          username,
+          profile_picture: clerkUser.imageUrl || "",
+        },
+      },
+      {
+        new: true,
+        upsert: true,
+        setDefaultsOnInsert: true,
+      }
+    );
 
     res.json({ success: true, user });
   } catch (error) {
@@ -313,7 +346,9 @@ export const getUserProfiles = async (req, res) => {
       return res.json({ success: false, message: "Profile not found" });
     }
 
-    const posts = await Post.find({ user: profileId }).populate("user");
+    const posts = await Post.find({ user: profileId })
+      .populate("user")
+      .populate("comments.user");
 
     res.json({ success: true, profile, posts });
   } catch (error) {
