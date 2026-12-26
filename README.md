@@ -163,19 +163,28 @@ Open the local development URL displayed by Vite, usually:
 
 Keep both terminals running while using the application.
 
-## 🖼️ Screenshots
+## 🖼️ Application Screenshots
 
-Add your application screenshots here as you capture them.
+### 1. Login Page
+![PingUp Login](screenshots/login.png)
 
-Suggested screenshots:
-- Login page
-- Home feed
-- User profile
-- Create post
-- Connections
-- Messaging interface
+### 2. Home Feed
+![PingUp Home Feed](screenshots/feed.png)
 
-You can store screenshots in a `screenshots/` folder in the project root.
+### 3. User Profile
+![PingUp Profile](screenshots/profile.png)
+
+### 4. Create Post
+![PingUp Create Post](screenshots/create-post.png)
+
+### 5. Discover People
+![PingUp Discover](screenshots/discover.png)
+
+### 6. Connections
+![PingUp Connections](screenshots/connection.png)
+
+### 7. Messaging
+![PingUp Messages](screenshots/message.png)
 
 ## 🔮 Future Improvements
 
